@@ -34,9 +34,16 @@ jobs:
         uses: actions/checkout@v7
       - name: Install Chef
         uses: sous-chefs/.github/.github/actions/install-workstation@v9.0.3
-      - name: Check available space before setup
+      # The ISO, extracted installer and MSI cache together use over 23 GB.
+      - name: Free space for Visual Studio on the disposable Windows runner
+        if: runner.environment == 'github-hosted'
         shell: pwsh
-        run: Get-PSDrive C | Select-Object Used, Free
+        run: |
+          Get-PSDrive C | Select-Object Used, Free
+          if (Test-Path -LiteralPath 'C:\Android\android-sdk') {
+            Remove-Item -LiteralPath 'C:\Android\android-sdk' -Recurse -Force
+          }
+          Get-PSDrive C | Select-Object Used, Free
       - name: Dokken
         uses: actionshub/test-kitchen@3.0.0
         env:
