@@ -34,6 +34,9 @@ jobs:
         uses: actions/checkout@v7
       - name: Install Chef
         uses: sous-chefs/.github/.github/actions/install-workstation@v9.0.3
+      - name: Check available space before setup
+        shell: pwsh
+        run: Get-PSDrive C | Select-Object Used, Free
       - name: Dokken
         uses: actionshub/test-kitchen@3.0.0
         env:
@@ -42,6 +45,17 @@ jobs:
         with:
           suite: ${{ matrix.suite }}
           os: ${{ matrix.os }}
+
+      - name: Report Visual Studio setup errors
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-PSDrive C | Select-Object Used, Free
+          $setup = "${env:ProgramFiles(x86)}\Microsoft Visual Studio 14.0"
+          Get-ChildItem -LiteralPath $setup -Filter 'vsinstall*.log' -ErrorAction SilentlyContinue |
+            Select-String -Pattern 'error 0x|return value 3|failed to|not enough space|exit code:' |
+            Select-Object -Last 50 |
+            ForEach-Object { "$($_.Filename): $($_.Line)" }
 
   final:
     runs-on: ubuntu-latest
