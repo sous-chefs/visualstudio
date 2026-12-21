@@ -40,8 +40,10 @@ jobs:
         shell: pwsh
         run: |
           Get-PSDrive C | Select-Object Used, Free
-          if (Test-Path -LiteralPath 'C:\Android\android-sdk') {
-            Remove-Item -LiteralPath 'C:\Android\android-sdk' -Recurse -Force
+          # C:\Android\android-sdk is a symlink. Remove the unused NDKs at their installation path.
+          $ndk = 'C:\Program Files (x86)\Android\android-sdk\ndk'
+          if ((Get-PSDrive C).Free -lt 26GB -and (Test-Path -LiteralPath $ndk)) {
+            Remove-Item -LiteralPath $ndk -Recurse -Force
           }
           Get-PSDrive C | Select-Object Used, Free
       - name: Dokken
