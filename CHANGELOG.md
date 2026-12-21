@@ -2,6 +2,13 @@
 
 This file is used to list changes made in each version of visualstudio.
 
+## [3.1.1](https://github.com/sous-chefs/visualstudio/compare/v3.1.0...v3.1.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* require seven_zip with ISO archive support ([29b0060](https://github.com/sous-chefs/visualstudio/commit/29b0060de02f9659e31bcbf0555cc71eef170a24))
+
 ## [3.1.0](https://github.com/sous-chefs/visualstudio/compare/v3.0.5...v3.1.0) (2026-08-16)
 
 
