@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   lint-unit:
-    uses: sous-chefs/.github/.github/workflows/lint-unit.yml@v9.0.4
+    uses: sous-chefs/.github/.github/workflows/lint-unit.yml@v9.0.5
     permissions:
       actions: write
       checks: write
@@ -33,7 +33,7 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v7
       - name: Install Chef
-        uses: sous-chefs/.github/.github/actions/install-workstation@v9.0.4
+        uses: sous-chefs/.github/.github/actions/install-workstation@v9.0.5
       # The ISO, extracted installer and MSI cache together use over 23 GB.
       - name: Free space for Visual Studio on the disposable Windows runner
         if: runner.environment == 'github-hosted'
